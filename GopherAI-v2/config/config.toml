@@ -1,0 +1,52 @@
+[mainConfig]
+appName = "GopherAI"
+host = "0.0.0.0"
+port = 9090
+
+[emailConfig]
+authcode = "your authcode "
+email = "your qq email"
+
+[redisConfig]
+host = "redis"
+port = 6379
+password = ""
+db = 0
+
+[mysqlConfig]
+host = "mysql"
+port = 3306
+user = "root"
+password = "123456"
+databaseName = "GopherAI"
+charset =  "utf8mb4"
+
+[jwtConfig]
+ expire_duration= 8760
+ issuer= "huanheart"
+ subject= "GopherAI"
+ key= "GopherAI-v1"
+
+ [rabbitmqConfig]
+  host= "rabbitmq"
+  port= 5672
+  username= "root"
+  password= "123456"
+  vhost= "/"
+
+ [ragModelConfig]
+  embeddingModel= "text-embedding-v4"
+  chatModelName="qwen-turbo"
+  docDir = "./docs"
+    # 把 baseUrl 指向你的模型/向量服务地址。原来示例为阿里云 dashscope，下面给出 AWS 的占位示例。
+    # 如果你打算使用 AWS Bedrock / SageMaker，请将 baseUrl 指向你的代理或 API 网关地址，
+    # 或使用 provider = "aws" 并配置 AwsRegion/AwsEndpoint（推荐通过环境变量注入凭证）。
+    baseUrl="https://your-aws-proxy-or-bedrock-endpoint.example.com"
+    provider = "aws"
+    awsRegion = "us-east-1"
+    awsEndpoint = "https://bedrock.us-east-1.amazonaws.com"
+  dimension=1024
+
+  [voiceServiceConfig]
+  voiceServiceApiKey = "baiduApiKey"
+  voiceServiceSecretKey ="baiduSecretKey"

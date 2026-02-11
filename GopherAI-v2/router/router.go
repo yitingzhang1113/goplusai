@@ -1,0 +1,42 @@
+package router
+
+import (
+	"GopherAI/middleware/jwt"
+
+	"github.com/gin-gonic/gin"
+)
+
+func InitRouter() *gin.Engine {
+
+	r := gin.Default()
+	r.GET("/", func(c *gin.Context) {
+		c.JSON(200, gin.H{"status": "ok", "service": "GopherAI"})
+	})
+	r.GET("/healthz", func(c *gin.Context) {
+		c.JSON(200, gin.H{"status": "ok"})
+	})
+	enterRouter := r.Group("/api/v1")
+	{
+		RegisterUserRouter(enterRouter.Group("/user"))
+	}
+	//后续登录的接口需要jwt鉴权
+	{
+		AIGroup := enterRouter.Group("/AI")
+		AIGroup.Use(jwt.Auth())
+		AIRouter(AIGroup)
+	}
+
+	{
+		ImageGroup := enterRouter.Group("/image")
+		ImageGroup.Use(jwt.Auth())
+		ImageRouter(ImageGroup)
+	}
+
+	{
+		FileGroup := enterRouter.Group("/file")
+		FileGroup.Use(jwt.Auth())
+		FileRouter(FileGroup)
+	}
+
+	return r
+}
